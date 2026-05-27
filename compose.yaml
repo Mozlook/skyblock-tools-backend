@@ -1,0 +1,16 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: skyblock-daily-api
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      APP_ENV: production
+      PORT: 8080
+      CORS_ALLOWED_ORIGIN: ${CORS_ALLOWED_ORIGIN:-http://localhost:5173}
+      HYPIXEL_API_KEY: ${HYPIXEL_API_KEY}
+      HYPIXEL_BASE_URL: https://api.hypixel.net
+      HYPIXEL_TIMEOUT: 8s
